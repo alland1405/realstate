@@ -4,41 +4,6 @@
 
 /* Hero ------------------------------------------------------------------- */
 
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding-top: var(--header-h);
-  background: var(--navy);
-  color: var(--ivory);
-  overflow: hidden;
-}
-
-.hero-media {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: heroZoom 2.6s var(--ease) both;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 17, 40, 0.8) 0%,
-    rgba(10, 17, 40, 0.42) 32%,
-    rgba(10, 17, 40, 0.4) 58%,
-    rgba(10, 17, 40, 0.88) 100%
-  );
-}
-
 .hero-inner {
   position: relative;
   max-width: 940px;
@@ -48,12 +13,12 @@
   padding-bottom: clamp(170px, 22vh, 250px);
 }
 
-.hero .eyebrow {
+.hero-cine .eyebrow {
   color: var(--champagne-light);
   animation: riseIn 0.8s 0.1s var(--ease) both;
 }
 
-.hero .eyebrow::before {
+.hero-cine .eyebrow::before {
   background: var(--champagne-light);
 }
 
@@ -97,15 +62,6 @@
   gap: 14px;
   margin-top: 38px;
   animation: riseIn 0.95s 0.52s var(--ease) both;
-}
-
-.hero-search {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(20px, 4vh, 44px);
-  z-index: 6;
-  animation: fadeIn 1s 0.9s var(--ease) both;
 }
 
 /* Search panel ----------------------------------------------------------- */
@@ -908,21 +864,6 @@
 }
 
 @media (max-width: 1023px) {
-  .hero {
-    min-height: auto;
-    padding-bottom: clamp(36px, 6vw, 56px);
-  }
-
-  .hero-inner {
-    padding-top: calc(var(--header-h) + 40px);
-    padding-bottom: 34px;
-  }
-
-  .hero-search {
-    position: static;
-    animation: none;
-  }
-
   .search-card {
     display: flex;
     flex-direction: column;
@@ -994,10 +935,6 @@
 }
 
 @media (max-width: 720px) {
-  .hero-inner {
-    padding-top: calc(var(--header-h) + 24px);
-  }
-
   .hero-actions {
     margin-top: 30px;
   }

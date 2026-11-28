@@ -4,6 +4,7 @@ import Button from '../components/Button.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SmartImage from '../components/SmartImage.jsx'
 import PropertyCarousel from '../components/PropertyCarousel.jsx'
+import ScrollVideoHero from '../components/ScrollVideoHero.jsx'
 import SearchPanel from '../components/SearchPanel.jsx'
 import TeamCard from '../components/TeamCard.jsx'
 import { properties } from '../data/properties.js'
@@ -27,46 +28,27 @@ export default function Home() {
   return (
     <>
       {/* 1 — Hero ------------------------------------------------------- */}
-      <section className="hero" id="top">
-        <div className="hero-media" aria-hidden="true">
-          <SmartImage
-            src={site.heroImage}
-            alt=""
-            priority
-            sizes="100vw"
-            widths={[768, 1280, 1920, 2560]}
-          />
-        </div>
-        <div className="hero-overlay" aria-hidden="true" />
-
-        <div className="container">
-          <div className="hero-inner">
-            <p className="eyebrow">Horizon Properties · {site.established}</p>
-            <h1 className="hero-title">
-              Discover Exceptional
-              <br /> Homes &amp; Investments
-            </h1>
-            <p className="hero-lede">
-              Premium properties in prime locations. Find your dream home or the perfect
-              investment with confidence.
-            </p>
-            <div className="hero-actions">
-              <Button to="/properties" variant="gold" size="lg">
-                Explore Properties <ArrowRight />
-              </Button>
-              <Button to="/contact" variant="outline-light" size="lg">
-                Book a Consultation
-              </Button>
-            </div>
+      <ScrollVideoHero search={<SearchPanel />} fallbackImage={site.heroImage}>
+        <div className="hero-inner">
+          <p className="eyebrow">Horizon Properties · {site.established}</p>
+          <h1 className="hero-title">
+            Discover Exceptional
+            <br /> Homes &amp; Investments
+          </h1>
+          <p className="hero-lede">
+            Premium properties in prime locations. Find your dream home or the perfect
+            investment with confidence.
+          </p>
+          <div className="hero-actions">
+            <Button to="/properties" variant="gold" size="lg">
+              Explore Properties <ArrowRight />
+            </Button>
+            <Button to="/contact" variant="outline-light" size="lg">
+              Book a Consultation
+            </Button>
           </div>
         </div>
-
-        <div className="hero-search">
-          <div className="container">
-            <SearchPanel />
-          </div>
-        </div>
-      </section>
+      </ScrollVideoHero>
 
       {/* 2 — Who We Are ------------------------------------------------ */}
       <section className="section about" id="about">

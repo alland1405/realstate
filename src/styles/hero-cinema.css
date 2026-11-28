@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Homepage hero — scroll-scrubbed cinematic film
+   Layout only: the scrubbing engine lives in components/ScrollVideoHero.jsx.
+   ========================================================================== */
+
+.hero-cine {
+  --hero-scrub: 220svh;
+  position: relative;
+  height: calc(100svh + var(--hero-scrub));
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.hero-cine__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--navy);
+  isolation: isolate;
+}
+
+/* Media layers ----------------------------------------------------------- */
+
+.hero-cine__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--navy);
+}
+
+.hero-cine__poster,
+.hero-cine__video,
+.hero-cine__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.hero-cine__poster {
+  z-index: 0;
+}
+
+.hero-cine__video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+
+.hero-cine__stage.is-ready .hero-cine__video {
+  opacity: 1;
+}
+
+.hero-cine__stage.is-failed .hero-cine__video {
+  opacity: 0;
+}
+
+.hero-cine__fallback {
+  z-index: 2;
+  animation: fadeIn 700ms var(--ease) both;
+}
+
+.hero-cine__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 17, 40, 0.68) 0%,
+    rgba(10, 17, 40, 0.18) 28%,
+    rgba(10, 17, 40, 0.06) 52%,
+    rgba(10, 17, 40, 0.3) 74%,
+    rgba(10, 17, 40, 0.84) 100%
+  );
+}
+
+/* Copy + search ---------------------------------------------------------- */
+
+.hero-cine__chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-h);
+  padding-bottom: clamp(150px, 20vh, 210px);
+}
+
+.hero-cine__content {
+  width: 100%;
+}
+
+.hero-cine .hero-inner {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.hero-cine__search {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(28px, 5vh, 56px);
+}
+
+/* Loading + scrub progress ----------------------------------------------- */
+
+.hero-cine__loader {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(170px, 23vh, 230px);
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  transition: opacity 500ms var(--ease), visibility 500ms;
+  pointer-events: none;
+}
+
+.hero-cine__stage.is-ready .hero-cine__loader,
+.hero-cine__stage.is-failed .hero-cine__loader {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-cine__loader-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.62);
+}
+
+.hero-cine__loader-track {
+  width: 96px;
+  height: 1px;
+  background: rgba(250, 249, 246, 0.22);
+  overflow: hidden;
+}
+
+.hero-cine__loader-track > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--champagne);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms linear;
+}
+
+.hero-cine__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  height: 2px;
+  background: rgba(250, 249, 246, 0.08);
+  pointer-events: none;
+}
+
+.hero-cine__progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.45), var(--champagne));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Search band — phones and short viewports keep the search in the flow ----- */
+
+.hero-search-band {
+  position: relative;
+  z-index: 2;
+  padding: clamp(20px, 4vw, 32px) 0 clamp(28px, 5vw, 44px);
+  background: var(--ivory);
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .hero-cine__chrome {
+    padding-bottom: clamp(230px, 30vh, 300px);
+  }
+
+  /* Tablet: the search card keeps two fields per row so the pinned stage fits. */
+  .hero-cine__search .search-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-cine__search .search-field {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-cine__search .search-field:nth-child(2) {
+    border-right: 0;
+  }
+
+  .hero-cine__search .search-field:nth-child(3) {
+    border-bottom: 0;
+  }
+
+  .hero-cine__search .search-submit {
+    grid-column: 1 / -1;
+    width: auto;
+    margin: 10px 10px 0;
+  }
+}
+
+@media (max-width: 719px), (max-height: 640px) {
+  .hero-cine__chrome {
+    padding-top: calc(var(--header-h) + 12px);
+    padding-bottom: clamp(28px, 6vh, 56px);
+  }
+
+  .hero-cine__loader {
+    bottom: clamp(32px, 8vh, 64px);
+  }
+}
+
+/* Reduced motion — a still first frame, no pinned scroll ------------------ */
+
+.hero-cine--static {
+  height: auto;
+}
+
+.hero-cine--static .hero-cine__stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.hero-cine--static .hero-cine__chrome {
+  position: relative;
+  inset: auto;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--header-h) + 40px);
+  padding-bottom: clamp(36px, 6vw, 56px);
+}
+
+.hero-cine--static .hero-cine__search {
+  position: static;
+  margin-top: clamp(32px, 6vh, 56px);
+}

@@ -229,7 +229,7 @@ ol {
 
 .on-dark .eyebrow,
 .section--navy .eyebrow,
-.hero .eyebrow {
+.hero-cine .eyebrow {
   color: var(--champagne-light);
 }
 
@@ -683,14 +683,6 @@ ol {
   }
 }
 
-@keyframes heroZoom {
-  from {
-    transform: scale(1.03);
-  }
-  to {
-    transform: scale(1);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
